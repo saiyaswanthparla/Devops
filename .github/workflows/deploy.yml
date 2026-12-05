@@ -25,13 +25,13 @@ jobs:
 
       - name: Build React Application
         run: npm run build
-
+      - name: Verify Role ARN
+        run: echo "${{ secrets.AWS_ROLE_ARN }}"
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
-
       - name: Deploy to S3
         run: |
           aws s3 sync dist/ s3://react-s3-cloudfront-799 --delete
