@@ -25,6 +25,10 @@ jobs:
 
       - name: Build React Application
         run: npm run build
+      - name: Debug Context
+        run: |
+          echo "repo=${{ github.repository }}"
+          echo "ref=${{ github.ref }}"
       - name: Verify Role ARN
         run: echo "${{ secrets.AWS_ROLE_ARN }}"
       - name: Configure AWS Credentials
